@@ -3,7 +3,6 @@ import { cn } from '@/lib/utils';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Reveal } from './fx/reveal';
 
 type Material = {
   id: number;
@@ -152,7 +151,7 @@ function MaterialTile({ item }: { item: Material }) {
     <Link
       href={item.link}
       className={cn(
-        'group flex h-full overflow-hidden rounded-card border transition-[transform,border-color] duration-300 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ink motion-safe:hover:-translate-y-1',
+        'flex h-full overflow-hidden rounded-card border transition-[border-color,transform] duration-[160ms] ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.985]',
         wide
           ? 'flex-col sm:flex-row'
           : feature
@@ -160,7 +159,7 @@ function MaterialTile({ item }: { item: Material }) {
             : 'flex-col',
         feature
           ? 'border-lamp bg-lamp text-lamp-ink'
-          : 'border-seam bg-coal hover:border-mist'
+          : 'border-seam bg-coal hover-fine:border-mist'
       )}
     >
       <div
@@ -182,7 +181,7 @@ function MaterialTile({ item }: { item: Material }) {
               ? '(min-width: 1024px) 560px, 100vw'
               : '(min-width: 1024px) 280px, (min-width: 768px) 50vw, 100vw'
           }
-          className="object-contain p-5 transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
+          className="object-contain p-5"
         />
       </div>
 
@@ -228,7 +227,7 @@ function MaterialTile({ item }: { item: Material }) {
         >
           Saber mais
           <ArrowUpRight
-            className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            className="size-4"
             strokeWidth={1.75}
             aria-hidden="true"
           />
@@ -263,7 +262,7 @@ const MaterialsBento = () => {
                       rel: 'noopener noreferrer sponsored',
                     }
                   : {})}
-                className="group flex min-h-16 flex-col gap-3 border-b border-seam py-5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ink sm:flex-row sm:items-center sm:justify-between sm:gap-10"
+                className="flex min-h-16 flex-col gap-3 border-b border-seam py-5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-ink sm:flex-row sm:items-center sm:justify-between sm:gap-10"
               >
                 <span className="flex gap-4">
                   <span className="pt-1 font-mono text-sm text-lamp">
@@ -283,13 +282,13 @@ const MaterialsBento = () => {
                   <span className="text-paper">{path.action}</span>
                   {path.external ? (
                     <ArrowUpRight
-                      className="size-4 text-lamp transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      className="size-4 text-lamp"
                       strokeWidth={1.75}
                       aria-hidden="true"
                     />
                   ) : (
                     <ArrowRight
-                      className="size-4 text-lamp transition-transform duration-200 group-hover:translate-x-0.5"
+                      className="size-4 text-lamp"
                       strokeWidth={1.75}
                       aria-hidden="true"
                     />
@@ -306,15 +305,10 @@ const MaterialsBento = () => {
       </p>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {materials.map((item, index) => (
-          <Reveal
-            key={item.id}
-            delay={(index % 4) * 0.06}
-            y={28}
-            className={item.span}
-          >
+        {materials.map((item) => (
+          <div key={item.id} className={item.span}>
             <MaterialTile item={item} />
-          </Reveal>
+          </div>
         ))}
       </div>
     </section>

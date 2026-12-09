@@ -55,7 +55,7 @@ export function ProductCard({
   const Icon = product.icon;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-card border border-seam bg-coal transition-[transform,border-color] duration-300 ease-out hover:border-mist motion-safe:hover:-translate-y-1">
+    <article className="flex h-full flex-col overflow-hidden rounded-card border border-seam bg-coal transition-[border-color] duration-[160ms] ease-out hover-fine:border-mist">
       {/* Painel claro: excecao documentada, fotos de produto tem fundo branco */}
       <div className="relative h-60 shrink-0 overflow-hidden bg-paper sm:h-64">
         <Image
@@ -64,7 +64,7 @@ export function ProductCard({
           priority={priority}
           loading={priority ? 'eager' : 'lazy'}
           fill
-          className="box-border object-contain p-6 transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
+          className="box-border object-contain p-6"
           sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
         />
       </div>

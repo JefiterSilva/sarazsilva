@@ -9,7 +9,6 @@ import { COMBO, PRODUCTS } from '@/lib/geo/site';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { Reveal, RevealWords } from '../components/fx/reveal';
 import Footer from '../components/footer';
 import OfferTicket from '../components/offer-ticket';
 import SiteNav from '../components/site-nav';
@@ -58,22 +57,14 @@ const ComboProjecaoPage = () => {
             className="pointer-events-none absolute inset-0 -z-10 bg-beam"
           />
           <div className="mx-auto max-w-7xl space-y-6 px-4 pt-16 pb-12 sm:px-6 md:pt-20 md:pb-16 2xl:max-w-[1440px]">
-            <Reveal onMount y={12}>
-              <p className="label-mono text-lamp">Grade curricular completa</p>
-            </Reveal>
-            <h1 className="max-w-4xl text-[2.5rem] leading-[1.02] font-semibold tracking-[-0.04em] text-paper sm:text-6xl lg:text-7xl">
-              <RevealWords
-                onMount
-                delay={0.1}
-                text="Tudo o que você vai aprender"
-              />
+            <p className="label-mono text-lamp">Grade curricular completa</p>
+            <h1 className="max-w-[12em] text-[clamp(2.75rem,6.4vw,5.5rem)] leading-[0.94] font-semibold tracking-[-0.045em] text-balance text-paper">
+              Tudo o que você vai aprender
             </h1>
-            <Reveal onMount delay={0.4} y={16}>
-              <p className="max-w-[52ch] text-lg leading-relaxed text-mist">
-                Conheça o conteúdo detalhado de cada módulo do curso e descubra
-                como vamos transformar a projeção da sua igreja.
-              </p>
-            </Reveal>
+            <p className="max-w-[52ch] text-lg leading-relaxed text-mist">
+              Conheça o conteúdo detalhado de cada módulo do curso e descubra
+              como vamos transformar a projeção da sua igreja.
+            </p>
           </div>
         </section>
 
@@ -83,7 +74,7 @@ const ComboProjecaoPage = () => {
             className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 md:py-16 2xl:max-w-[1440px]"
           >
             <div className="grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-              <Reveal className="space-y-5 rounded-card border border-seam bg-coal p-6 sm:p-8 lg:sticky lg:top-28">
+              <div className="space-y-5 rounded-card border border-seam bg-coal p-6 sm:p-8 lg:sticky lg:top-28">
                 <Badge variant="lamp">{curso.parte}</Badge>
                 <div className="space-y-2">
                   <h2 className="text-3xl leading-[1.05] font-semibold tracking-[-0.03em] text-paper md:text-4xl">
@@ -107,17 +98,12 @@ const ComboProjecaoPage = () => {
                     {curso.cta}
                   </Link>
                 </Button>
-              </Reveal>
+              </div>
 
               <ol className="grid gap-3 sm:grid-cols-2">
                 {curso.aulas.map((aula, index) => (
-                  <li key={aula.title}>
-                    <Reveal
-                      delay={(index % 2) * 0.05}
-                      y={20}
-                      className="h-full"
-                    >
-                      <div className="flex h-full gap-4 rounded-xl border border-seam bg-coal p-5 transition-colors duration-200 hover:border-mist hover:bg-iron">
+                  <li key={aula.title} className="h-full">
+                    <div className="flex h-full gap-4 rounded-xl border border-seam bg-coal p-5 transition-colors duration-200 hover:border-mist hover:bg-iron">
                         <span className="font-mono text-2xl leading-none font-medium text-lamp">
                           {String(index + 1).padStart(2, '0')}
                         </span>
@@ -125,7 +111,6 @@ const ComboProjecaoPage = () => {
                           {aula.title}
                         </span>
                       </div>
-                    </Reveal>
                   </li>
                 ))}
               </ol>

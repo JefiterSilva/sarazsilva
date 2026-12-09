@@ -1,7 +1,6 @@
 import AffiliateLinkButton from '@/app/components/affiliate-link-button';
 import ConversationalFaq from '@/app/components/conversational-faq';
 import Footer from '@/app/components/footer';
-import { Reveal, RevealWords } from '@/app/components/fx/reveal';
 import JsonLd from '@/app/components/json-ld';
 import SiteNav from '@/app/components/site-nav';
 import { kitFaqs } from '@/lib/geo/faqs';
@@ -42,30 +41,22 @@ export default function KitMidiaIgrejaPage() {
             className="pointer-events-none absolute inset-0 -z-10 bg-beam"
           />
           <div className="mx-auto max-w-7xl space-y-8 px-4 pt-16 pb-16 sm:px-6 md:pt-20 md:pb-24 2xl:max-w-[1440px]">
-            <Reveal onMount y={12}>
-              <p className="label-mono text-lamp">
-                Equipamentos para a cabine da igreja
-              </p>
-            </Reveal>
+            <p className="label-mono text-lamp">
+              Equipamentos para a cabine da igreja
+            </p>
 
-            <h1 className="max-w-5xl text-[1.75rem] leading-[1.08] font-semibold tracking-[-0.04em] text-balance text-paper sm:text-5xl lg:text-6xl">
-              <RevealWords
-                onMount
-                delay={0.1}
-                text="Kit Mídia Igreja: o atalho mais rápido para montar uma estrutura visual mais estável, bonita e profissional."
-              />
+            <h1 className="max-w-[16em] text-[clamp(2.75rem,6.4vw,5.5rem)] leading-[0.94] font-semibold tracking-[-0.045em] text-balance text-paper">
+              Kit Mídia Igreja: o atalho mais rápido para montar uma estrutura
+              visual mais estável, bonita e profissional.
             </h1>
 
-            <Reveal onMount delay={0.5} y={16}>
-              <p className="max-w-[52ch] text-lg leading-relaxed text-mist">
-                Saia da improvisação e ganhe mais controle na operação. Rede,
-                vídeo, telas de apoio, automação e ambientação em ordem de
-                prioridade.
-              </p>
-            </Reveal>
+            <p className="max-w-[52ch] text-lg leading-relaxed text-mist">
+              Saia da improvisação e ganhe mais controle na operação. Rede,
+              vídeo, telas de apoio, automação e ambientação em ordem de
+              prioridade.
+            </p>
 
-            <Reveal onMount delay={0.65} y={16}>
-              <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="flex flex-col gap-3 sm:flex-row">
                 <AffiliateLinkButton
                   href={affiliateUrl}
                   label="hero_primary"
@@ -85,8 +76,7 @@ export default function KitMidiaIgrejaPage() {
                 >
                   Ver mapa completo
                 </a>
-              </div>
-            </Reveal>
+            </div>
           </div>
         </section>
 
@@ -95,23 +85,18 @@ export default function KitMidiaIgrejaPage() {
           className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 md:py-24 2xl:max-w-[1440px]"
         >
           <div className="mb-12 max-w-2xl space-y-5">
-            <Reveal>
-              <h2 className="text-4xl leading-[1.05] font-semibold tracking-[-0.04em] text-paper md:text-5xl">
-                Mapa completo de produtos
-              </h2>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <p className="flex items-center gap-2 text-sm text-mist">
+            <h2 className="text-4xl leading-[1.05] font-semibold tracking-[-0.04em] text-paper md:text-5xl">
+              Mapa completo de produtos
+            </h2>
+            <p className="flex items-center gap-2 text-sm text-mist">
                 <Clock3
                   className="size-4 shrink-0 text-lamp"
                   strokeWidth={1.5}
                   aria-hidden="true"
                 />
                 Descontos e estoque podem mudar sem aviso.
-              </p>
-            </Reveal>
-            <Reveal delay={0.16}>
-              <AffiliateLinkButton
+            </p>
+            <AffiliateLinkButton
                 href={affiliateUrl}
                 label="products_top"
                 placement="product_grid_top"
@@ -122,7 +107,6 @@ export default function KitMidiaIgrejaPage() {
               >
                 Ver lista no Mercado Livre
               </AffiliateLinkButton>
-            </Reveal>
           </div>
 
           <div className="space-y-16">
@@ -140,19 +124,14 @@ export default function KitMidiaIgrejaPage() {
                     {stage.description}
                   </p>
                   <div className="mt-6 grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
-                    {stageProducts.map((product, index) => (
-                      <Reveal
-                        key={product.name}
-                        delay={(index % 3) * 0.06}
-                        y={28}
-                        className="h-full"
-                      >
+                    {stageProducts.map((product) => (
+                      <div key={product.name} className="h-full">
                         <ProductCard
                           affiliateUrl={product.link}
                           product={product}
                           priority={stage.id === 'comecar'}
                         />
-                      </Reveal>
+                      </div>
                     ))}
                   </div>
                 </div>

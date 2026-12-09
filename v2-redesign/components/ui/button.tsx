@@ -5,18 +5,18 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold transition-[background-color,border-color,color,transform] duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98] disabled:pointer-events-none disabled:bg-iron disabled:text-mist [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold transition-[background-color,border-color,color,transform] duration-[160ms] ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97] disabled:pointer-events-none disabled:bg-iron disabled:text-mist [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-[160ms] [&_svg]:ease-out',
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-lamp-hover',
+        default: 'bg-primary text-primary-foreground hover-fine:bg-lamp-hover',
         destructive:
-          'bg-destructive text-destructive-foreground hover:bg-destructive/90',
+          'bg-destructive text-destructive-foreground hover-fine:bg-destructive/90',
         outline:
-          'border border-seam bg-transparent text-paper hover:border-mist hover:bg-iron',
-        secondary: 'bg-iron text-paper hover:bg-seam',
-        ghost: 'text-paper hover:bg-iron',
-        link: 'text-paper underline-offset-4 hover:text-lamp hover:underline',
+          'border border-seam bg-transparent text-paper hover-fine:border-mist hover-fine:bg-iron',
+        secondary: 'bg-iron text-paper hover-fine:bg-seam',
+        ghost: 'text-paper hover-fine:bg-iron',
+        link: 'text-paper underline-offset-4 hover-fine:text-lamp hover-fine:underline',
       },
       size: {
         default: 'h-11 px-6',
@@ -25,6 +25,14 @@ const buttonVariants = cva(
         icon: 'h-11 w-11',
       },
     },
+    compoundVariants: [
+      {
+        variant: ['default', 'outline', 'secondary', 'link'],
+        size: ['default', 'sm', 'lg'],
+        class:
+          'hover-fine:[&_svg]:translate-x-0.5',
+      },
+    ],
     defaultVariants: {
       variant: 'default',
       size: 'default',

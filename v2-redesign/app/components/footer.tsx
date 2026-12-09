@@ -41,7 +41,7 @@ const Footer = () => {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-11 items-center text-sm text-mist transition-colors duration-200 hover:text-lamp"
+                    className="inline-flex min-h-11 items-center text-sm text-mist transition-[color,transform] duration-[160ms] ease-out hover-fine:text-lamp active:scale-[0.97]"
                   >
                     {link.label}
                   </Link>

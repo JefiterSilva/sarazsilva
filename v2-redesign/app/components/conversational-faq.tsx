@@ -1,4 +1,3 @@
-import { Reveal } from '@/app/components/fx/reveal';
 import JsonLd from '@/app/components/json-ld';
 import type { FaqItem } from '@/lib/geo/faqs';
 import { buildFaqPageSchema } from '@/lib/geo/schemas';
@@ -25,25 +24,23 @@ export default function ConversationalFaq({
       <JsonLd id="faq-schema" data={buildFaqPageSchema(items, pageUrl)} />
 
       <div className="mb-12 max-w-2xl space-y-4">
-        <Reveal>
-          <h2
-            id="faq-heading"
-            className="text-4xl leading-[1.05] font-semibold tracking-[-0.04em] text-paper md:text-5xl"
-          >
-            {heading}
-          </h2>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <p className="max-w-[52ch] text-base leading-relaxed text-mist">
-            {intro}
-          </p>
-        </Reveal>
+        <h2
+          id="faq-heading"
+          className="text-4xl leading-[1.05] font-semibold tracking-[-0.04em] text-paper md:text-5xl"
+        >
+          {heading}
+        </h2>
+        <p className="max-w-[52ch] text-base leading-relaxed text-mist">
+          {intro}
+        </p>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
-        {items.map((item, index) => (
-          <Reveal key={item.question} delay={(index % 2) * 0.05} y={20}>
-            <article className="h-full rounded-card border border-seam bg-coal p-6 sm:p-8">
+        {items.map((item) => (
+          <article
+            key={item.question}
+            className="h-full rounded-card border border-seam bg-coal p-6 sm:p-8"
+          >
               <h3 className="text-xl leading-snug font-semibold tracking-[-0.03em] text-paper md:text-2xl">
                 {item.question}
               </h3>
@@ -57,8 +54,7 @@ export default function ConversationalFaq({
                   ))}
                 </ol>
               ) : null}
-            </article>
-          </Reveal>
+          </article>
         ))}
       </div>
     </section>

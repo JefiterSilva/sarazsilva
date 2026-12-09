@@ -105,10 +105,10 @@ function CampaignDialog({
       <DialogPortal>
         <DialogOverlay className="bg-ink/80" />
         <DialogPrimitive.Content
-          className={`fixed top-[max(0.75rem,env(safe-area-inset-top))] left-1/2 z-50 max-h-[calc(100dvh-max(0.75rem,env(safe-area-inset-top))-max(0.75rem,env(safe-area-inset-bottom)))] -translate-x-1/2 [scrollbar-width:thin] [scrollbar-color:var(--color-seam)_transparent] overflow-y-auto overscroll-contain rounded-card border border-seam bg-coal text-paper shadow-[0_24px_48px_-12px_rgb(0_0_0/0.55)] duration-200 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 motion-reduce:animate-none ${widthClass}`}
+          className={`fixed top-[max(0.75rem,env(safe-area-inset-top))] right-0 left-0 z-50 mx-auto max-h-[calc(100dvh-max(0.75rem,env(safe-area-inset-top))-max(0.75rem,env(safe-area-inset-bottom)))] origin-center [scrollbar-width:thin] [scrollbar-color:var(--color-seam)_transparent] overflow-y-auto overscroll-contain rounded-card border border-seam bg-coal text-paper shadow-[0_24px_48px_-12px_rgb(0_0_0/0.55)] ease-out outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:duration-200 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:duration-250 motion-reduce:animate-none ${widthClass}`}
         >
           <div className="pointer-events-none sticky top-0 z-10 h-0">
-            <DialogPrimitive.Close className="pointer-events-auto absolute top-4 right-4 flex size-11 items-center justify-center rounded-full bg-iron text-paper transition-[background-color,transform] duration-200 hover:bg-seam focus-visible:ring-2 focus-visible:ring-lamp focus-visible:ring-offset-2 focus-visible:ring-offset-coal focus-visible:outline-none active:scale-[0.98]">
+            <DialogPrimitive.Close className="pointer-events-auto absolute top-4 right-4 flex size-11 items-center justify-center rounded-full bg-iron text-paper transition-[background-color,transform] duration-[160ms] ease-out hover-fine:bg-seam focus-visible:ring-2 focus-visible:ring-lamp focus-visible:ring-offset-2 focus-visible:ring-offset-coal focus-visible:outline-none active:scale-[0.97]">
               <X className="size-4" strokeWidth={1.75} aria-hidden="true" />
               <span className="sr-only">Fechar</span>
             </DialogPrimitive.Close>

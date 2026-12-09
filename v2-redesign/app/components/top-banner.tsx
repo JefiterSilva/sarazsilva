@@ -13,11 +13,11 @@ const TopBanner = () => {
 
       <Link
         href="https://hotmart.com/pt-br/marketplace/produtos/identidade-visual-mensal/T100074281B?off=4xkb796a"
-        className="group inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold underline decoration-lamp-ink/40 underline-offset-4 transition-colors duration-200 hover:decoration-lamp-ink focus-visible:ring-2 focus-visible:ring-lamp-ink focus-visible:outline-none"
+        className="group inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold underline decoration-lamp-ink/40 underline-offset-4 transition-[color,transform,text-decoration-color] duration-[160ms] ease-out hover-fine:decoration-lamp-ink focus-visible:ring-2 focus-visible:ring-lamp-ink focus-visible:outline-none active:scale-[0.97]"
       >
         Assinar agora
         <ArrowRight
-          className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+          className="size-4 transition-transform duration-[160ms] ease-out [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-1"
           strokeWidth={1.75}
           aria-hidden="true"
         />

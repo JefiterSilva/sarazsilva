@@ -1,49 +1,52 @@
-import { CountUp } from './fx/count-up';
-import { Reveal } from './fx/reveal';
-
-const NUMBER_BASE = 'font-semibold tracking-[-0.04em] text-paper';
-const NUMBER_CLASS = `text-4xl ${NUMBER_BASE} sm:text-5xl lg:text-6xl`;
-const WORD_CLASS = `text-[1.75rem] ${NUMBER_BASE} sm:text-5xl lg:text-6xl`;
+const quiet = [
+  {
+    value: '5.0',
+    title: 'Avaliação',
+    detail: 'Nota dada pelos alunos',
+  },
+  {
+    value: 'Vitalício',
+    title: 'Acesso',
+    detail: 'Sem prazo para assistir',
+  },
+  {
+    value: '7 dias',
+    title: 'Garantia',
+    detail: 'Devolvemos 100% do valor',
+  },
+];
 
 const Stats = () => {
   return (
     <section
       aria-label="Resultados da Sara"
-      className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 md:py-20 2xl:max-w-[1440px]"
+      className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 md:py-28 2xl:max-w-[1440px]"
     >
-      <Reveal>
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <li className="flex flex-col gap-2">
-            <p className={NUMBER_CLASS}>
-              <CountUp to={2100} prefix="+" />
-            </p>
-            <p className="text-base font-semibold text-paper">Alunos</p>
-            <p className="text-sm text-mist">Já estudaram com a Sara</p>
-          </li>
+      <div className="grid items-end gap-12 lg:grid-cols-[1.35fr_0.75fr] lg:gap-20">
+        <div>
+          <p className="text-[clamp(4.75rem,14vw,9.5rem)] leading-[0.84] font-semibold tracking-[-0.06em] text-lamp tabular-nums">
+            +2100
+          </p>
+          <p className="mt-4 text-base font-semibold text-paper">Alunos</p>
+          <p className="mt-1 max-w-[24ch] text-sm text-mist">
+            Já estudaram com a Sara
+          </p>
+        </div>
 
-          <li className="flex flex-col gap-2">
-            <p className={NUMBER_CLASS}>
-              <CountUp to={5} decimals={1} />
-            </p>
-            <p className="text-base font-semibold text-paper">Avaliação</p>
-            <p className="text-sm text-mist">Nota dada pelos alunos</p>
-          </li>
-
-          <li className="flex flex-col gap-2">
-            <p className={WORD_CLASS}>Vitalício</p>
-            <p className="text-base font-semibold text-paper">Acesso</p>
-            <p className="text-sm text-mist">Sem prazo para assistir</p>
-          </li>
-
-          <li className="flex flex-col gap-2">
-            <p className={NUMBER_CLASS}>
-              <CountUp to={7} suffix=" dias" />
-            </p>
-            <p className="text-base font-semibold text-paper">Garantia</p>
-            <p className="text-sm text-mist">Devolvemos 100% do valor</p>
-          </li>
+        <ul className="grid gap-8 border-t border-seam pt-8 sm:grid-cols-3 lg:grid-cols-1 lg:gap-10 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+          {quiet.map((item) => (
+            <li key={item.title}>
+              <p className="text-3xl leading-none font-semibold tracking-[-0.04em] text-paper tabular-nums sm:text-4xl">
+                {item.value}
+              </p>
+              <p className="mt-3 text-sm font-semibold text-paper">
+                {item.title}
+              </p>
+              <p className="mt-1 text-sm text-mist">{item.detail}</p>
+            </li>
+          ))}
         </ul>
-      </Reveal>
+      </div>
     </section>
   );
 };

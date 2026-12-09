@@ -1,25 +1,10 @@
-'use client';
-
-import { useReducedMotionSafe } from './fx/use-reduced-motion';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { motion, useMotionTemplate, useMotionValue } from 'motion/react';
-import {
-  Award,
-  Check,
-  Clock,
-  ShieldCheck,
-  Star,
-  Users,
-  Zap,
-} from 'lucide-react';
+import { Check, Clock, ShieldCheck, Star, Zap } from 'lucide-react';
 import Link from 'next/link';
-import type { PointerEvent, ReactNode } from 'react';
-import { Reveal } from './fx/reveal';
+import type { ReactNode } from 'react';
 
 const HOTMART_COMBO = 'https://pay.hotmart.com/S94768202Q?bid=1722861105152';
-
-const icons = [Check, Award, Users, Zap];
 
 const defaultBenefits = [
   'Aulas práticas e gravadas',
@@ -40,7 +25,6 @@ type OfferTicketProps = {
 
 /**
  * Oferta em formato de ingresso: corpo + canhoto picotado.
- * O brilho ambar segue o cursor (feedback de hover), so em dispositivos com mouse.
  */
 const OfferTicket = ({
   id = 'combo-projecao',
@@ -51,35 +35,13 @@ const OfferTicket = ({
   description = 'Domine o software da projeção da sua igreja desde o básico ao avançado. Treine sua equipe e eleve seu nível de projeção com o curso prático e completo.',
   benefits = defaultBenefits,
 }: OfferTicketProps) => {
-  const reduce = useReducedMotionSafe();
-  const mx = useMotionValue(-400);
-  const my = useMotionValue(-400);
-  const spotlight = useMotionTemplate`radial-gradient(460px circle at ${mx}px ${my}px, rgb(234 162 62 / 0.12), transparent 70%)`;
-
-  const onMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (reduce || event.pointerType !== 'mouse') return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    mx.set(event.clientX - rect.left);
-    my.set(event.clientY - rect.top);
-  };
-
   return (
     <section
       id={id}
       className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 md:py-24 2xl:max-w-[1440px]"
     >
-      <Reveal y={36}>
-        <div
-          onPointerMove={onMove}
-          className="group/ticket relative rounded-card border border-seam bg-coal"
-        >
-          <motion.div
-            aria-hidden="true"
-            style={{ background: spotlight }}
-            className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover/ticket:opacity-100"
-          />
-
-          <div className="relative grid lg:grid-cols-[1.35fr_1fr]">
+      <div className="relative rounded-card border border-seam bg-coal">
+        <div className="relative grid lg:grid-cols-[1.35fr_1fr]">
             {/* Corpo */}
             <div className="space-y-8 p-6 sm:p-10 lg:p-14">
               <Badge variant="lamp">
@@ -96,27 +58,21 @@ const OfferTicket = ({
                 </p>
               </div>
 
-              <ul className="grid gap-4 sm:grid-cols-2">
-                {benefits.map((text, index) => {
-                  const Icon = icons[index % icons.length];
-                  return (
-                    <li key={text} className="flex items-center gap-3">
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-iron">
-                        <Icon
-                          className="size-5 text-lamp"
-                          strokeWidth={1.5}
-                          aria-hidden="true"
-                        />
-                      </span>
-                      <span className="text-base text-paper">{text}</span>
-                    </li>
-                  );
-                })}
+              <ul className="border-t border-lamp">
+                {benefits.map((text) => (
+                  <li
+                    key={text}
+                    className="border-b border-seam py-3.5 text-base leading-snug text-paper"
+                  >
+                    {text}
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* Canhoto */}
-            <div className="relative flex flex-col justify-center gap-6 border-t-2 border-dashed border-seam p-6 sm:p-10 md:grid md:grid-cols-2 md:items-center md:gap-x-10 lg:flex lg:flex-col lg:border-t-0 lg:border-l-2 lg:p-12">
+            <div className="relative flex flex-col justify-center gap-6 p-6 sm:p-10 md:grid md:grid-cols-2 md:items-center md:gap-x-10 lg:flex lg:flex-col lg:p-12">
+              <span aria-hidden="true" className="ticket-perf" />
               {/* Entalhes do ingresso */}
               <span
                 aria-hidden="true"
@@ -207,8 +163,7 @@ const OfferTicket = ({
               </div>
             </div>
           </div>
-        </div>
-      </Reveal>
+      </div>
     </section>
   );
 };
